@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ExamSphere Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Loader -->
+    <div id="loader">
+      <div class="loader-logo">ES</div>
+      <h2>ExamSphere <span>Pro</span></h2>
+      <div class="loader-line"><span></span></div>
+      <p>Preparing your exam...</p>
+    </div>
+
+    <!-- Background -->
+    <div class="bg-glow glow-one"></div>
+    <div class="bg-glow glow-two"></div>
+
+    <main class="app">
+      <!-- Header -->
+      <header class="header">
+        <a href="#" class="brand" id="brandHome">
+          <span class="brand-logo">ES</span>
+          <span>ExamSphere <b>Pro</b></span>
+        </a>
+
+        <div class="header-actions">
+          <div class="user-info" id="userInfo" hidden>
+            <span id="userAvatar">E</span>
+            <span id="headerUsername">Explorer</span>
+          </div>
+
+          <button
+            id="languageToggle"
+            class="language-btn"
+            type="button"
+            aria-label="Change language"
+          >
+            <span class="lang-en">EN</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-ar">ع</span>
+          </button>
+
+          <button id="themeToggle" class="theme-btn" type="button">🌙</button>
+        </div>
+      </header>
+
+      <!-- HOME -->
+      <section id="home" class="section active">
+        <div class="hero-card">
+          <span class="badge">✦ Learn • Practice • Level Up</span>
+
+          <h1>
+            Learn smarter.<br />
+            <span>Grow faster.</span>
+          </h1>
+
+          <p>
+            Test your skills, earn XP, build streaks and become better every
+            day.
+          </p>
+
+          <div class="start-box">
+            <label for="username">What should we call you?</label>
+
+            <div class="input-row">
+              <input
+                id="username"
+                type="text"
+                placeholder="Enter your name"
+                maxlength="18"
+              />
+
+              <button id="startBtn" class="primary-btn">Start Now →</button>
+            </div>
+
+            <small id="nameError"></small>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <strong>3</strong>
+              <span>Subjects</span>
+            </div>
+
+            <div>
+              <strong>45+</strong>
+              <span>Questions</span>
+            </div>
+
+            <div>
+              <strong>∞</strong>
+              <span>Progress</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBJECTS -->
+      <section id="subjects" class="section">
+        <div class="section-title">
+          <span>STEP 1 OF 2</span>
+          <h2>Select a subject</h2>
+          <p>Choose the skill you want to practice today.</p>
+        </div>
+
+        <div class="cards-grid">
+          <button class="subject-card html-card" data-subject="html">
+            <span class="subject-icon">&lt;/&gt;</span>
+
+            <div>
+              <h3>HTML</h3>
+              <p>Structure the web</p>
+            </div>
+
+            <span class="arrow">→</span>
+          </button>
+
+          <button class="subject-card css-card" data-subject="css">
+            <span class="subject-icon">#</span>
+
+            <div>
+              <h3>CSS</h3>
+              <p>Style the web</p>
+            </div>
+
+            <span class="arrow">→</span>
+          </button>
+
+          <button class="subject-card js-card" data-subject="js">
+            <span class="subject-icon">JS</span>
+
+            <div>
+              <h3>JavaScript</h3>
+              <p>Make it interactive</p>
+            </div>
+
+            <span class="arrow">→</span>
+          </button>
+        </div>
+
+        <button class="back-btn" id="backHome">← Back to home</button>
+      </section>
+
+      <!-- DIFFICULTY -->
+      <section id="difficulty" class="section">
+        <div class="section-title">
+          <span>STEP 2 OF 2</span>
+          <h2>Choose difficulty</h2>
+          <p id="subjectText">Choose your challenge level.</p>
+        </div>
+
+        <div class="cards-grid difficulty-grid">
+          <button class="difficulty-card" data-level="easy">
+            <span class="difficulty-dot easy"></span>
+            <h3>Easy</h3>
+            <p>Build confidence</p>
+            <small>5 Questions • 90 sec</small>
+          </button>
+
+          <button class="difficulty-card popular" data-level="medium">
+            <span class="popular-label">POPULAR</span>
+            <span class="difficulty-dot medium"></span>
+            <h3>Medium</h3>
+            <p>Push your skills</p>
+            <small>5 Questions • 75 sec</small>
+          </button>
+
+          <button class="difficulty-card" data-level="hard">
+            <span class="difficulty-dot hard"></span>
+            <h3>Hard</h3>
+            <p>Master the topic</p>
+            <small>5 Questions • 60 sec</small>
+          </button>
+        </div>
+
+        <button class="back-btn" id="backSubjects">← Change subject</button>
+      </section>
+
+      <!-- EXAM -->
+      <section id="exam" class="section">
+        <div class="exam-box">
+          <div class="exam-header">
+            <div>
+              <small id="examInfo">HTML • MEDIUM</small>
+              <strong id="qInfo">Question 1 of 5</strong>
+            </div>
+
+            <div id="timer">01:15</div>
+          </div>
+
+          <div class="progress-bar">
+            <span id="progressFill"></span>
+          </div>
+
+          <span id="questionNumber">01</span>
+
+          <h2 id="question">Question will appear here</h2>
+
+          <div id="answers" class="answers"></div>
+
+          <p class="exam-note">
+            Choose one answer. Your progress is saved automatically.
+          </p>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section id="result" class="section">
+        <div class="result-card">
+          <div id="resultIcon" class="result-icon">🏆</div>
+
+          <span class="badge">EXAM COMPLETED</span>
+
+          <h2 id="resultTitle">Great work!</h2>
+          <p id="resultMessage">Your result is ready.</p>
+
+          <div class="score-circle">
+            <strong id="percentage">0%</strong>
+            <span>Score</span>
+          </div>
+
+          <div class="result-stats">
+            <div>
+              <span>Correct</span>
+              <strong id="correctCount">0/5</strong>
+            </div>
+
+            <div>
+              <span>XP Earned</span>
+              <strong id="earnedXP">+0 XP</strong>
+            </div>
+
+            <div>
+              <span>Level</span>
+              <strong id="levelValue">1</strong>
+            </div>
+
+            <div>
+              <span>Streak</span>
+              <strong id="streakValue">0 Days</strong>
+            </div>
+          </div>
+
+          <div class="xp-box">
+            <div>
+              <span>Level Progress</span>
+              <strong id="xpText">0 / 100 XP</strong>
+            </div>
+
+            <div class="xp-bar">
+              <span id="xpFill"></span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="restartBtn" class="primary-btn">
+              Try Another Exam ↻
+            </button>
+
+            <button id="reviewBtn" class="secondary-btn">Review Answers</button>
+          </div>
+
+          <div id="reviewList" class="review-list" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
